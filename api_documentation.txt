@@ -1,0 +1,395 @@
+base URL : http://localhost:3000/
+
+health check - check if app is running 
+
+    Request : 
+    curl --location 'http://localhost:3000/ping'
+
+    Respose : 
+    {
+        "success": true,
+        "message": "running.."
+    }
+
+
+Sign up - create new user with role as VIP or normal, allowed value for role are 'vip' and 'normal'
+
+    Request : 
+    curl --location 'http://localhost:3000/api/auth/signup' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "username": "normal_user_3",
+        "email": "normal_user_3@contest.com",
+        "password": "normal_user_3_password",
+        "role": "normal"
+    }'
+
+    Respose : 
+    {
+        "success": true,
+        "message": "user registered successfully",
+        "data": {
+            "id": 5,
+            "username": "normal_user_3",
+            "email": "normal_user_3@contest.com",
+            "role": "normal"
+        }
+    }
+
+Login - login and authenticate with email and password
+
+    Request : 
+    curl --location 'http://localhost:3000/api/auth/login' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "email": "normal_user_3@contest.com",
+        "password": "normal_user_3_password"
+    }'
+
+    Respose : 
+    {
+        "success": true,
+        "message": "login successful",
+        "data": {
+            "user": {
+                "id": 5,
+                "username": "normal_user_3",
+                "email": "normal_user_3@contest.com",
+                "role": "normal"
+            },
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc"
+        }
+    }
+
+Get Profile - get user details
+
+    Request : 
+    curl --location 'http://localhost:3000/api/auth/profile' \
+    --header 'Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc'
+
+    Respose : 
+    {
+        "success": true,
+        "data": {
+            "id": 5,
+            "username": "normal_user_3",
+            "email": "normal_user_3@contest.com",
+            "role": "normal",
+            "created_at": "2025-10-23T21:10:46.000Z"
+        }
+    }
+
+
+Get All Contests - get all the contests based on user role and cotest access
+
+    Request : 
+    curl --location 'http://localhost:3000/api/contests' \
+    --header 'Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc'
+
+    Respose : 
+    {
+        "success": true,
+        "data": [
+            {
+                "id": 1,
+                "name": "JavaScript Basics Quiz",
+                "description": "Test your knowledge of JavaScript fundamentals",
+                "access_level": "normal",
+                "prize": "Rs. 1000 Amazon Gift Card",
+                "start_time": "2025-11-01T10:00:00.000Z",
+                "end_time": "2025-11-01T12:00:00.000Z",
+                "created_at": "2025-10-23T19:42:03.000Z"
+            }
+        ]
+    }
+
+Create new contest - only admin can create new contest
+
+    Request : 
+    curl --location 'http://localhost:3000/api/contests' \
+    --header 'Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AY29udGVzdC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjEyNTQ3NTcsImV4cCI6MTc2MTM0MTE1N30.gsz6oMAacus6mBMUFX9B4m1zSNZ-1_eiWAIXrCMcuos' \
+    --header 'Content-Type: application/json' \
+    --data '{
+        "name": "Quick Math Challenge",
+        "description": "A test of fundamental arithmetic and logical reasoning skills.",
+        "access_level": "normal",
+        "prize": "Rs 100 cash",
+        "start_time": "2025-11-03 15:00:00",
+        "end_time": "2025-11-03 16:00:00",
+        "questions": [
+            {
+                "question_text": "What is the value of π (Pi) rounded to two decimal places?",
+                "question_type": "single",
+                "options": [
+                    "3.12",
+                    "3.14",
+                    "3.16",
+                    "3.18"
+                ],
+                "correct_answer": "3.14",
+                "points": 1
+            },
+            {
+                "question_text": "Which of the following numbers are prime?",
+                "question_type": "multi",
+                "options": [
+                    "2",
+                    "9",
+                    "17",
+                    "21"
+                ],
+                "correct_answer": [
+                    "2",
+                    "17"
+                ],
+                "points": 2
+            },
+            {
+                "question_text": "The square root of 144 is 12.",
+                "question_type": "true_false",
+                "options": [
+                    "true",
+                    "false"
+                ],
+                "correct_answer": "true",
+                "points": 1
+            }
+        ]
+    }'
+
+Get Contest by ID - get the contest details for a given id
+
+    Request : 
+    curl --location --request GET 'http://localhost:3000/api/contests/3' \
+    --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc' \
+    --header 'Content-Type: application/json' \
+    --data '{
+        "contest_id": 3
+    }'
+
+    Respose : 
+    {
+        "success": true,
+        "data": {
+            "id": 3,
+            "name": "Quick Math Challenge",
+            "description": "A test of fundamental arithmetic and logical reasoning skills.",
+            "access_level": "normal",
+            "prize": "Rs 100 cash",
+            "start_time": "2025-11-03T15:00:00.000Z",
+            "end_time": "2025-11-03T16:00:00.000Z",
+            "created_by": 1,
+            "created_at": "2025-10-23T21:31:13.000Z",
+            "questions": [
+                {
+                    "id": 7,
+                    "question_text": "What is the value of π (Pi) rounded to two decimal places?",
+                    "question_type": "single",
+                    "options": [
+                        "3.12",
+                        "3.14",
+                        "3.16",
+                        "3.18"
+                    ],
+                    "points": 1
+                },
+                {
+                    "id": 8,
+                    "question_text": "Which of the following numbers are prime?",
+                    "question_type": "multi",
+                    "options": [
+                        "2",
+                        "9",
+                        "17",
+                        "21"
+                    ],
+                    "points": 2
+                },
+                {
+                    "id": 9,
+                    "question_text": "The square root of 144 is 12.",
+                    "question_type": "true_false",
+                    "options": [
+                        "true",
+                        "false"
+                    ],
+                    "points": 1
+                }
+            ]
+        }
+    }
+
+
+Join Contest - join contest for participation
+
+    Request : 
+    curl --location 'http://localhost:3000/api/participation/join' \
+    --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc' \
+    --header 'Content-Type: application/json' \
+    --data '{
+        "contest_id": 3
+    }'
+
+    Respose : 
+    {
+        "success": true,
+        "message": "successfully joined the contest",
+        "data": {
+            "participation_id": 1,
+            "contest_id": 3
+        }
+    }
+
+Submit Contest - submit the answers for the contest
+
+    Request : 
+    curl --location 'http://localhost:3000/api/participation/submit' \
+    --header 'Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc' \
+    --header 'Content-Type: application/json' \
+    --data '{
+        "contest_id": 3,
+        "answers": [
+            {
+                "question_id": 7,
+                "user_answer": "3.14"
+            },
+            {
+                "question_id": 8,
+                "user_answer": [
+                    "17",
+                    "2"
+                ]
+            },
+            {
+                "question_id": 9,
+                "user_answer": "false"
+            }
+        ]
+    }'
+
+Get user participation - list all the Content participation
+
+    Request : 
+    curl --location --request GET 'http://localhost:3000/api/participation/my-participations' \
+    --header 'Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc' \
+    --header 'Content-Type: application/json' \
+    --data '{
+        "contest_id": 3,
+        "answers": [
+            {
+                "question_id": 7,
+                "user_answer": "3.14"
+            },
+            {
+                "question_id": 8,
+                "user_answer": [
+                    "17",
+                    "2"
+                ]
+            },
+            {
+                "question_id": 9,
+                "user_answer": "false"
+            }
+        ]
+    }'
+
+    Respose : 
+    {
+        "success": true,
+        "data": {
+            "completed": [
+                {
+                    "id": 1,
+                    "contest_id": 3,
+                    "started_at": "2025-10-23T22:21:24.000Z",
+                    "submitted_at": "2025-10-23T22:46:11.000Z",
+                    "score": 3,
+                    "contest_name": "Quick Math Challenge",
+                    "description": "A test of fundamental arithmetic and logical reasoning skills.",
+                    "prize": "Rs 100 cash"
+                }
+            ],
+            "in_progress": []
+        }
+    }
+
+List prizes - list all the prizes generataed for the user 
+
+    Request : 
+    curl --location 'http://localhost:3000/api/participation/my-prizes' \
+    --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJub3JtYWxfdXNlcl8zIiwiZW1haWwiOiJub3JtYWxfdXNlcl8zQGNvbnRlc3QuY29tIiwicm9sZSI6Im5vcm1hbCIsImlhdCI6MTc2MTI1NDAxMywiZXhwIjoxNzYxMzQwNDEzfQ.5tnmJqJCuIbKcDNXvCoXGAH_anV7YB-QhMMfWhK13sc' \
+    --header 'Content-Type: application/json'
+
+    Respose : 
+    {
+        "success": true,
+        "data": [
+            {
+                "id": 2,
+                "user_id": 5,
+                "contest_id": 3,
+                "prize": "Rs 100 cash",
+                "won_at": "2025-10-23T22:59:44.000Z",
+                "contest_name": "Quick Math Challenge"
+            }
+        ]
+    }
+
+
+
+router.get("/contest/:contest_id", getContestLeaderboard);
+
+router.post("/award-prize", authenticateToken, authorizeAdmin, awardPrizes);
+
+
+Get contest wise ranking - anyone can view leaderboard
+
+    Request : 
+    curl --location 'http://localhost:3000/api/leaderboard/contest/3' \
+    --header 'Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AY29udGVzdC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjEyNTQ3NTcsImV4cCI6MTc2MTM0MTE1N30.gsz6oMAacus6mBMUFX9B4m1zSNZ-1_eiWAIXrCMcuos'
+
+    or
+    curl --location 'http://localhost:3000/api/leaderboard/contest/3'
+
+    Respose : 
+    {
+        "success": true,
+        "data": {
+            "contest": {
+                "id": 3,
+                "name": "Quick Math Challenge",
+                "prize": "Rs 100 cash"
+            },
+            "leaderboard": [
+                {
+                    "user_id": 5,
+                    "username": "normal_user_3",
+                    "score": 3,
+                    "submitted_at": "2025-10-23T22:46:11.000Z"
+                }
+            ]
+        }
+    }
+
+
+Generate winner of the contest - only admin run run this 
+
+    Request : 
+    curl --location 'http://localhost:3000/api/leaderboard/award-prize' \
+    --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AY29udGVzdC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjEyNTQ3NTcsImV4cCI6MTc2MTM0MTE1N30.gsz6oMAacus6mBMUFX9B4m1zSNZ-1_eiWAIXrCMcuos' \
+    --header 'Content-Type: application/json' \
+    --data '{
+        "contest_id": 3
+    }'
+
+    Respose : 
+    {
+        "success": true,
+        "message": "prize awarded successfully",
+        "data": {
+            "winner_id": 5,
+            "score": 3,
+            "prize": "Rs 100 cash"
+        }
+    }
